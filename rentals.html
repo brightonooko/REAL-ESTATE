@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rental Properties - Luxury Homes</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- AOS Animation Library -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Luxury Homes</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#buy">Buy</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="rentals.html">Rent</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#agents">Agents</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#blog">Blog</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Rental Properties Section -->
+    <section class="py-5 mt-5">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Properties for Rent</h2>
+                <p>Find the perfect property to rent in your desired location</p>
+            </div>
+            
+            <div class="row">
+                <!-- Property Filters -->
+                <div class="col-lg-3 mb-4" data-aos="fade-up">
+                    <div class="filters">
+                        <h4 class="filter-title">Filter Properties</h4>
+                        <form id="filterForm">
+                            <div class="mb-3">
+                                <label class="form-label">Property Type</label>
+                                <select class="form-select" id="type">
+                                    <option value="">All Types</option>
+                                    <option value="apartment">Apartment</option>
+                                    <option value="bungalow">Bungalow</option>
+                                    <option value="maisonette">Maisonette</option>
+                                    <option value="townhouse">Townhouse</option>
+                                    <option value="villa">Villa</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Location</label>
+                                <select class="form-select" id="location">
+                                    <option value="">All Locations</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Neighborhood</label>
+                                <select class="form-select" id="neighborhood">
+                                    <option value="">All Neighborhoods</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Price Range (KES)</label>
+                                <div class="d-flex align-items-center">
+                                    <input type="number" class="form-control me-2" id="minPrice" placeholder="Min">
+                                    <span>-</span>
+                                    <input type="number" class="form-control ms-2" id="maxPrice" placeholder="Max">
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Bedrooms</label>
+                                <select class="form-select" id="bedrooms">
+                                    <option value="">Any</option>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4+</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Bathrooms</label>
+                                <select class="form-select" id="bathrooms">
+                                    <option value="">Any</option>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3+</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Features</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="features" value="parking" id="parking">
+                                    <label class="form-check-label" for="parking">Parking</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="features" value="security" id="security">
+                                    <label class="form-check-label" for="security">Security</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="features" value="swimming-pool" id="pool">
+                                    <label class="form-check-label" for="pool">Swimming Pool</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="features" value="garden" id="garden">
+                                    <label class="form-check-label" for="garden">Garden</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="features" value="air-conditioning" id="air">
+                                    <label class="form-check-label" for="air">Air Conditioning</label>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Payment Terms</label>
+                                <select class="form-select" id="paymentTerms">
+                                    <option value="">Any</option>
+                                    <option value="cash">Cash</option>
+                                    <option value="installment">Installment</option>
+                                    <option value="mortgage">Mortgage</option>
+                                </select>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary w-100">Apply Filters</button>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- Property Listings -->
+                <div class="col-lg-9">
+                    <div class="row" id="propertyList">
+                        <!-- Properties will be loaded here dynamically -->
+                    </div>
+                    
+                    <!-- Pagination -->
+                    <div class="d-flex justify-content-center mt-4" id="pagination">
+                        <!-- Pagination will be loaded here dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-5 mb-lg-0">
+                    <div class="footer-logo">Luxury Homes</div>
+                    <p>We are committed to helping you find your dream property with professional service and expertise. Your satisfaction is our priority.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-5 mb-md-0">
+                    <div class="footer-links">
+                        <h5>Quick Links</h5>
+                        <ul>
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="index.html#buy">Properties</a></li>
+                            <li><a href="rentals.html">Rentals</a></li>
+                            <li><a href="index.html#agents">Agents</a></li>
+                            <li><a href="index.html#contact">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-5 mb-md-0">
+                    <div class="footer-links">
+                        <h5>Services</h5>
+                        <ul>
+                            <li><a href="#">Buy Property</a></li>
+                            <li><a href="#">Sell Property</a></li>
+                            <li><a href="#">Rent Property</a></li>
+                            <li><a href="#">Property Valuation</a></li>
+                            <li><a href="#">Property Management</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="footer-links">
+                        <h5>Newsletter</h5>
+                        <p>Subscribe to our newsletter to receive the latest updates and offers.</p>
+                        <form class="mt-4">
+                            <div class="input-group">
+                                <input type="email" class="form-control" placeholder="Your Email Address">
+                                <button class="btn btn-primary" type="submit">Subscribe</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Luxury Homes. All Rights Reserved. | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script src="js/properties.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init();
+        
+        // Set initial filters for rentals
+        document.addEventListener('DOMContentLoaded', () => {
+            currentFilters.status = 'for-rent';
+            searchProperties();
+        });
+    </script>
+</body>
+</html> 

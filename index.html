@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Homes - Premium Real Estate</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Leaflet Maps -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <!-- AOS Animation Library -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">Luxury Homes</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#buy">Buy</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#rent">Rent</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#agents">Agents</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#blog">Blog</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero d-flex align-items-center" id="home">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <h1 data-aos="fade-up">Find Your Dream Home</h1>
+                    <p data-aos="fade-up" data-aos-delay="100">Discover premium properties in the most desirable locations.</p>
+                    <div data-aos="fade-up" data-aos-delay="200">
+                        <a href="#buy" class="btn btn-primary me-3">Browse Properties</a>
+                        <a href="#contact" class="btn btn-outline-light">Contact Us</a>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-5">
+                <div class="col-lg-10" data-aos="fade-up" data-aos-delay="300">
+                    <div class="search-bar">
+                        <form class="d-flex flex-column flex-md-row">
+                            <div class="input-group me-md-3 mb-3 mb-md-0">
+                                <span class="input-group-text bg-transparent border-0"><i class="fas fa-search"></i></span>
+                                <input type="text" class="form-control" placeholder="Search for location...">
+                            </div>
+                            <select class="form-select me-md-3 mb-3 mb-md-0">
+                                <option selected>Property Type</option>
+                                <option>House</option>
+                                <option>Apartment</option>
+                                <option>Villa</option>
+                                <option>Land</option>
+                            </select>
+                            <select class="form-select me-md-3 mb-3 mb-md-0">
+                                <option selected>Price Range</option>
+                                <option>$100k - $200k</option>
+                                <option>$200k - $500k</option>
+                                <option>$500k - $1M</option>
+                                <option>$1M+</option>
+                            </select>
+                            <button class="btn">Search</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Properties Section -->
+    <section class="py-5" id="buy">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Featured Properties</h2>
+                <p>Explore our handpicked selection of premium properties</p>
+            </div>
+            
+            <div class="row">
+                <!-- Property Filters -->
+                <div class="col-lg-3 mb-4" data-aos="fade-up">
+                    <div class="filters">
+                        <h4 class="filter-title">Filter Properties</h4>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Property Type</label>
+                            <select class="form-select">
+                                <option selected>All Types</option>
+                                <option>House</option>
+                                <option>Apartment</option>
+                                <option>Villa</option>
+                                <option>Land</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Location</label>
+                            <select class="form-select">
+                                <option selected>All Locations</option>
+                                <option>New York</option>
+                                <option>Los Angeles</option>
+                                <option>Chicago</option>
+                                <option>Miami</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Price Range</label>
+                            <div class="d-flex align-items-center">
+                                <input type="number" class="form-control me-2" placeholder="Min">
+                                <span>-</span>
+                                <input type="number" class="form-control ms-2" placeholder="Max">
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Bedrooms</label>
+                            <select class="form-select">
+                                <option selected>Any</option>
+                                <option>1</option>
+                                <option>2</option>
+                                <option>3</option>
+                                <option>4+</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Bathrooms</label>
+                            <select class="form-select">
+                                <option selected>Any</option>
+                                <option>1</option>
+                                <option>2</option>
+                                <option>3+</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Features</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="pool">
+                                <label class="form-check-label" for="pool">Swimming Pool</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="garage">
+                                <label class="form-check-label" for="garage">Garage</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="garden">
+                                <label class="form-check-label" for="garden">Garden</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="balcony">
+                                <label class="form-check-label" for="balcony">Balcony</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="air">
+                                <label class="form-check-label" for="air">Air Conditioning</label>
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn-primary w-100">Apply Filters</button>
+                    </div>
+                </div>
+                
+                <!-- Property Listings -->
+                <div class="col-lg-9">
+                    <div class="row">
+                        <!-- Property 1 -->
+                        <div class="col-md-6 col-lg-4" data-aos="fade-up">
+                            <div class="property-card">
+                                <div class="property-img" style="background-image: url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80')">
+                                    <div class="property-tag">For Sale</div>
+                                    <div class="property-price">$750,000</div>
+                                </div>
+                                <div class="property-details">
+                                    <h3 class="property-title">Modern Villa</h3>
+                                    <div class="property-location"><i class="fas fa-map-marker-alt"></i> Beverly Hills, CA</div>
+                                    <div class="property-features">
+                                        <div class="feature"><i class="fas fa-bed"></i> 4 Beds</div>
+                                        <div class="feature"><i class="fas fa-bath"></i> 3 Baths</div>
+                                        <div class="feature"><i class="fas fa-ruler-combined"></i> 2,500 sqft</div>
+                                    </div>
+                                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#propertyModal1">View Details</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Property 2 -->
+                        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                            <div class="property-card">
+                                <div class="property-img" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80')">
+                                    <div class="property-tag">For Sale</div>
+                                    <div class="property-price">$1,250,000</div>
+                                </div>
+                                <div class="property-details">
+                                    <h3 class="property-title">Luxury Penthouse</h3>
+                                    <div class="property-location"><i class="fas fa-map-marker-alt"></i> Manhattan, NY</div>
+                                    <div class="property-features">
+                                        <div class="feature"><i class="fas fa-bed"></i> 3 Beds</div>
+                                        <div class="feature"><i class="fas fa-bath"></i> 2 Baths</div>
+                                        <div class="feature"><i class="fas fa-ruler-combined"></i> 1,800 sqft</div>
+                                    </div>
+                                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#propertyModal2">View Details</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Property 3 -->
+                        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                            <div class="property-card">
+                                <div class="property-img" style="background-image: url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80')">
+                                    <div class="property-tag">For Sale</div>
+                                    <div class="property-price">$550,000</div>
+                                </div>
+                                <div class="property-details">
+                                    <h3 class="property-title">Classic Colonial</h3>
+                                    <div class="property-location"><i class="fas fa-map-marker-alt"></i> Boston, MA</div>
+                                    <div class="property-features">
+                                        <div class="feature"><i class="fas fa-bed"></i> 5 Beds</div>
+                                        <div class="feature"><i class="fas fa-bath"></i> 3 Baths</div>
+                                        <div class="feature"><i class="fas fa-ruler-combined"></i> 3,200 sqft</div>
+                                    </div>
+                                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#propertyModal3">View Details</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Property 4 -->
+                        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                            <div class="property-card">
+                                <div class="property-img" style="background-image: url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80')">
+                                    <div class="property-tag">For Sale</div>
+                                    <div class="property-price">$825,000</div>
+                                </div>
+                                <div class="property-details">
+                                    <h3 class="property-title">Beach House</h3>
+                                    <div class="property-location"><i class="fas fa-map-marker-alt"></i> Malibu, CA</div>
+                                    <div class="property-features">
+                                        <div class="feature"><i class="fas fa-bed"></i> 3 Beds</div>
+                                        <div class="feature"><i class="fas fa-bath"></i> 2 Baths</div>
+                                        <div class="feature"><i class="fas fa-ruler-combined"></i> 1,950 sqft</div>
+                                    </div>
+                                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#propertyModal4">View Details</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Property 5 -->
+                        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="400">
+                            <div class="property-card">
+                                <div class="property-img" style="background-image: url('https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80')">
+                                    <div class="property-tag">For Sale</div>
+                                    <div class="property-price">$495,000</div>
+                                </div>
+                                <div class="property-details">
+                                    <h3 class="property-title">Urban Loft</h3>
+                                    <div class="property-location"><i class="fas fa-map-marker-alt"></i> Chicago, IL</div>
+                                    <div class="property-features">
+                                        <div class="feature"><i class="fas fa-bed"></i> 2 Beds</div>
+                                        <div class="feature"><i class="fas fa-bath"></i> 2 Baths</div>
+                                        <div class="feature"><i class="fas fa-ruler-combined"></i> 1,200 sqft</div>
+                                    </div>
+                                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#propertyModal5">View Details</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Property 6 -->
+                        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="500">
+                            <div class="property-card">
+                                <div class="property-img" style="background-image: url('https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80')">
+                                    <div class="property-tag">For Sale</div>
+                                    <div class="property-price">$1,500,000</div>
+                                </div>
+                                <div class="property-details">
+                                    <h3 class="property-title">Mountain Retreat</h3>
+                                    <div class="property-location"><i class="fas fa-map-marker-alt"></i> Aspen, CO</div>
+                                    <div class="property-features">
+                                        <div class="feature"><i class="fas fa-bed"></i> 4 Beds</div>
+                                        <div class="feature"><i class="fas fa-bath"></i> 3 Baths</div>
+                                        <div class="feature"><i class="fas fa-ruler-combined"></i> 2,800 sqft</div>
+                                    </div>
+                                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#propertyModal6">View Details</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Pagination -->
+                    <div class="d-flex justify-content-center mt-4" data-aos="fade-up">
+                        <nav>
+                            <ul class="pagination">
+                                <li class="page-item disabled">
+                                    <a class="page-link" href="#" tabindex="-1">Previous</a>
+                                </li>
+                                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                                <li class="page-item">
+                                    <a class="page-link" href="#">Next</a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Property Map Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Find Properties Near You</h2>
+                <p>Explore properties based on their locations</p>
+            </div>
+            
+            <div class="map-container" data-aos="fade-up">
+                <div id="propertyMap"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rental Properties Section -->
+    <section class="py-5" id="rent">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Properties for Rent</h2>
+                <p>Find the perfect property to rent in your desired location</p>
+            </div>
+            
+            <div class="row">
+                <!-- Property 1 -->
+                <div class="col-md-6 col-lg-4" data-aos="fade-up">
+                    <div class="property-card">
+                        <div class="property-img" style="background-image: url('https://images.unsplash.com/photo-1605146769289-440113cc3d00?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80')">
+                            <div class="property-tag">For Rent</div>
+                            <div class="property-price">$3,500/mo</div>
+                        </div>
+                        <div class="property-details">
+                            <h3 class="property-title">Luxury Apartment</h3>
+                            <div class="property-location"><i class="fas fa-map-marker-alt"></i> Downtown, Miami</div>
+                            <div class="property-features">
+                                <div class="feature"><i class="fas fa-bed"></i> 2 Beds</div>
+                                <div class="feature"><i class="fas fa-bath"></i> 2 Baths</div>
+                                <div class="feature"><i class="fas fa-ruler-combined"></i> 1,200 sqft</div>
+                            </div>
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#rentalModal1">View Details</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Property 2 -->
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="property-card">
+                        <div class="property-img" style="background-image: url('https://images.unsplash.com/photo-1600585152220-90363fe7e115?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80')">
+                            <div class="property-tag">For Rent</div>
+                            <div class="property-price">$2,800/mo</div>
+                        </div>
+                        <div class="property-details">
+                            <h3 class="property-title">Modern Townhouse</h3>
+                            <div class="property-location"><i class="fas fa-map-marker-alt"></i> Seattle, WA</div>
+                            <div class="property-features">
+                                <div class="feature"><i class="fas fa-bed"></i> 3 Beds</div>
+                                <div class="feature"><i class="fas fa-bath"></i> 2.5 Baths</div>
+                                <div class="feature"><i class="fas fa-ruler-combined"></i> 1,800 sqft</div>
+                            </div>
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#rentalModal2">View Details</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Property 3 -->
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="property-card">
+                        <div class="property-img" style="background-image: url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80')">
+                            <div class="property-tag">For Rent</div>
+                            <div class="property-price">$4,200/mo</div>
+                        </div>
+                        <div class="property-details">
+                            <h3 class="property-title">Waterfront Villa</h3>
+                            <div class="property-location"><i class="fas fa-map-marker-alt"></i> San Diego, CA</div>
+                            <div class="property-features">
+                                <div class="feature"><i class="fas fa-bed"></i> 4 Beds</div>
+                                <div class="feature"><i class="fas fa-bath"></i> 3 Baths</div>
+                                <div class="feature"><i class="fas fa-ruler-combined"></i> 2,500 sqft</div>
+                            </div>
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#rentalModal3">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-4" data-aos="fade-up">
+                <a href="rentals.html" class="btn btn-outline-primary">View All Rental Properties</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Virtual Tour Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Experience Virtual Tours</h2>
+                <p>Take a 360° virtual tour of our featured properties</p>
+            </div>
+            
+            <div class="row align-items-center">
+                <div class="col-lg-6" data-aos="fade-up">
+                    <div class="virtual-tour">
+                        <iframe src="https://www.youtube.com/embed/JD9H6qc722g" title="Virtual Tour" allowfullscreen></iframe>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="ps-lg-4 mt-4 mt-lg-0">
+                        <h3>Modern Villa in Beverly Hills</h3>
+                        <p class="mb-4">Experience this stunning modern villa through our immersive virtual tour. Explore every room and outdoor space as if you were there in person. This property features 4 bedrooms, 3 bathrooms, a large open plan living area, a gourmet kitchen, and a beautiful landscaped garden with a swimming pool.</p>
+                        <div class="d-flex mb-4">
+                            <div class="me-4">
+                                <h5>$750,000</h5>
+                                <p class="text-muted">Purchase Price</p>
+                            </div>
+                            <div>
+                                <h5>2,500 sqft</h5>
+                                <p class="text-muted">Living Area</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#propertyModal1">View Property Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Team Section -->
+    <section class="py-5" id="agents">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Meet Our Agents</h2>
+                <p>Our team of experienced real estate professionals</p>
+            </div>
+            
+            <div class="row">
+                <!-- Agent 1 -->
+                <div class="col-md-6 col-lg-3" data-aos="fade-up">
+                    <div class="agent-card">
+                        <div class="agent-img">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Agent">
+                        </div>
+                        <div class="agent-details">
+                            <h3 class="agent-name">Sarah Johnson</h3>
+                            <p class="agent-title">Luxury Property Specialist</p>
+                            <p><i class="fas fa-phone me-2"></i> (123) 456-7890</p>
+                            <p><i class="fas fa-envelope me-2"></i> sarah@example.com</p>
+                            <div class="agent-socials">
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Agent 2 -->
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+                    <div class="agent-card">
+                        <div class="agent-img">
+                            <img src="https://images.unsplash.com/photo-1566492031773-4f4e44671857?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Agent">
+                        </div>
+                        <div class="agent-details">
+                            <h3 class="agent-name">Michael Rodriguez</h3>
+                            <p class="agent-title">Commercial Real Estate</p>
+                            <p><i class="fas fa-phone me-2"></i> (123) 456-7891</p>
+                            <p><i class="fas fa-envelope me-2"></i> michael@example.com</p>
+                            <div class="agent-socials">
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Agent 3 -->
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+                    <div class="agent-card">
+                        <div class="agent-img">
+                            <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Agent">
+                        </div>
+                        <div class="agent-details">
+                            <h3 class="agent-name">Emily Chen</h3>
+                            <p class="agent-title">Residential Properties</p>
+                            <p><i class="fas fa-phone me-2"></i> (123) 456-7892</p>
+                            <p><i class="fas fa-envelope me-2"></i> emily@example.com</p>
+                            <div class="agent-socials">
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Agent 4 -->
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+                    <div class="agent-card">
+                        <div class="agent-img">
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Agent">
+                        </div>
+                        <div class="agent-details">
+                            <h3 class="agent-name">David Williams</h3>
+                            <p class="agent-title">Investment Properties</p>
+                            <p><i class="fas fa-phone me-2"></i> (123) 456-7893</p>
+                            <p><i class="fas fa-envelope me-2"></i> david@example.com</p>
+                            <div class="agent-socials">
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>What Our Clients Say</h2>
+                <p>Testimonials from our satisfied clients</p>
+            </div>
+            
+            <div class="row">
+                <!-- Testimonial 1 -->
+                <div class="col-md-6" data-aos="fade-up">
+                    <div class="testimonial">
+                        <div class="d-flex mb-4">
+                            <div class="testimonial-img">
+                                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Client">
+                            </div>
+                            <div>
+                                <h4 class="mb-1">Jennifer Anderson</h4>
+                                <p class="text-muted">Homeowner</p>
+                            </div>
+                        </div>
+                        <p class="mb-0">"Working with Luxury Homes was an absolute pleasure. Sarah Johnson was incredibly knowledgeable and helped us find our dream home in just a few weeks. The entire process from viewing to closing was smooth and stress-free. I would highly recommend their services to anyone looking for their perfect property."</p>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="testimonial">
+                        <div class="d-flex mb-4">
+                            <div class="testimonial-img">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Client">
+                            </div>
+                            <div>
+                                <h4 class="mb-1">Robert Thompson</h4>
+                                <p class="text-muted">Property Investor</p>
+                            </div>
+                        </div>
+                        <p class="mb-0">"As a property investor, I've worked with many real estate companies, but Luxury Homes stands out for their exceptional service and expertise. David Williams understood exactly what I was looking for and helped me find multiple investment properties with great potential. Their market insights have been invaluable to my portfolio growth."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section class="py-5" id="blog">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Latest from Our Blog</h2>
+                <p>Stay updated with the latest trends and insights in real estate</p>
+            </div>
+            
+            <div class="row">
+                <!-- Blog Post 1 -->
+                <div class="col-md-4" data-aos="fade-up">
+                    <div class="blog-card">
+                        <div class="blog-img" style="background-image: url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80')"></div>
+                        <div class="blog-details">
+                            <div class="blog-date">June 15, 2025</div>
+                            <h3 class="blog-title">Top 10 Neighborhoods to Invest in 2025</h3>
+                            <p>Discover the most promising neighborhoods for real estate investment this year. Our experts analyze market trends and identify high-growth areas.</p>
+                            <a href="#" class="btn btn-outline-primary mt-3">Read More</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Blog Post 2 -->
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="blog-card">
+                        <div class="blog-img" style="background-image: url('https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80')"></div>
+                        <div class="blog-details">
+                            <div class="blog-date">May 28, 2025</div>
+                            <h3 class="blog-title">Home Staging Tips to Sell Your Property Fast</h3>
+                            <p>Learn effective home staging strategies that can help you sell your property quickly and at a better price in today's competitive market.</p>
+                            <a href="#" class="btn btn-outline-primary mt-3">Read More</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Blog Post 3 -->
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="blog-card">
+                        <div class="blog-img" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80')"></div>
+                        <div class="blog-details">
+                            <div class="blog-date">May 10, 2025</div>
+                            <h3 class="blog-title">The Future of Smart Homes: What to Expect</h3>
+                            <p>Explore the latest smart home technologies and how they are transforming the real estate market. Discover what buyers are looking for in 2025.</p>
+                            <a href="#" class="btn btn-outline-primary mt-3">Read More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="py-5 bg-light" id="contact">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Get in Touch</h2>
+                <p>Contact us for any inquiries or to schedule a viewing</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-7" data-aos="fade-up">
+                    <div class="contact-form">
+                        <form id="contactForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <input type="text" class="form-control" placeholder="Your Name" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <input type="email" class="form-control" placeholder="Your Email" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <input type="text" class="form-control" placeholder="Subject" required>
+                            </div>
+                            <div class="mb-3">
+                                <textarea class="form-control" placeholder="Your Message" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-lg-5" data-aos="fade-up" data-aos-delay="100">
+                    <div class="contact-info">
+                        <h3>Contact Information</h3>
+                        <div class="contact-info-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h5>Our Office</h5>
+                                <p>123 Luxury Lane, Beverly Hills, CA 90210</p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <i class="fas fa-phone-alt"></i>
+                            <div>
+                                <h5>Phone Number</h5>
+                                <p>+1 (800) 123-4567</p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h5>Email Address</h5>
+                                <p>info@luxuryhomes.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <h5>Business Hours</h5>
+                                <p>Monday - Friday: 9:00 AM - 6:00 PM<br>Saturday: 10:00 AM - 4:00 PM<br>Sunday: Closed</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-5 mb-lg-0">
+                    <div class="footer-logo">Luxury Homes</div>
+                    <p>We are committed to helping you find your dream property with professional service and expertise. Your satisfaction is our priority.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-5 mb-md-0">
+                    <div class="footer-links">
+                        <h5>Quick Links</h5>
+                        <ul>
+                            <li><a href="#home">Home</a></li>
+                            <li><a href="#buy">Properties</a></li>
+                            <li><a href="#agents">Agents</a></li>
+                            <li><a href="#blog">Blog</a></li>
+                            <li><a href="#contact">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-5 mb-md-0">
+                    <div class="footer-links">
+                        <h5>Services</h5>
+                        <ul>
+                            <li><a href="#">Buy Property</a></li>
+                            <li><a href="#">Sell Property</a></li>
+                            <li><a href="#">Rent Property</a></li>
+                            <li><a href="#">Property Valuation</a></li>
+                            <li><a href="#">Property Management</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="footer-links">
+                        <h5>Newsletter</h5>
+                        <p>Subscribe to our newsletter to receive the latest updates and offers.</p>
+                        <form class="mt-4">
+                            <div class="input-group">
+                                <input type="email" class="form-control" placeholder="Your Email Address">
+                                <button class="btn btn-primary" type="submit">Subscribe</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Luxury Homes. All Rights Reserved. | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Live Chat Widget -->
+    <div class="chat-widget">
+        <div class="chat-button" id="chatButton">
+            <i class="fas fa-comments"></i>
+        </div>
+        <div class="chat-container" id="chatContainer">
+            <div class="chat-header">
+                <h5>Live Chat</h5>
+                <div class="chat-close" id="chatClose"><i class="fas fa-times"></i></div>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="alert alert-info">
+                    This is a prototype. Chat functionality will be implemented in the full version.
+                </div>
+            </div>
+            <div class="chat-input">
+                <input type="text" placeholder="Type your message...">
+                <button><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Property Modal 1 -->
+    <div class="modal fade" id="propertyModal1" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Modern Villa in Beverly Hills</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <div id="propertyCarousel1" class="carousel slide mb-4" data-bs-ride="carousel">
+                                <div class="carousel-indicators">
+                                    <button type="button" data-bs-target="#propertyCarousel1" data-bs-slide-to="0" class="active"></button>
+                                    <button type="button" data-bs-target="#propertyCarousel1" data-bs-slide-to="1"></button>
+                                    <button type="button" data-bs-target="#propertyCarousel1" data-bs-slide-to="2"></button>
+                                </div>
+                                <div class="carousel-inner rounded">
+                                    <div class="carousel-item active">
+                                        <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" class="d-block w-100" alt="Property">
+                                    </div>
+                                    <div class="carousel-item">
+                                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" class="d-block w-100" alt="Property">
+                                    </div>
+                                    <div class="carousel-item">
+                                        <img src="https://images.unsplash.com/photo-1600566753051-f0b89df2dd90?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" class="d-block w-100" alt="Property">
+                                    </div>
+                                </div>
+                                <button class="carousel-control-prev" type="button" data-bs-target="#propertyCarousel1" data-bs-slide="prev">
+                                    <span class="carousel-control-prev-icon"></span>
+                                </button>
+                                <button class="carousel-control-next" type="button" data-bs-target="#propertyCarousel1" data-bs-slide="next">
+                                    <span class="carousel-control-next-icon"></span>
+                                </button>
+                            </div>
+                            
+                            <ul class="nav nav-tabs mb-4" id="propertyTab1" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active" id="description-tab1" data-bs-toggle="tab" data-bs-target="#description1" type="button" role="tab">Description</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="details-tab1" data-bs-toggle="tab" data-bs-target="#details1" type="button" role="tab">Details</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="features-tab1" data-bs-toggle="tab" data-bs-target="#features1" type="button" role="tab">Features</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="floorplan-tab1" data-bs-toggle="tab" data-bs-target="#floorplan1" type="button" role="tab">Floor Plan</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="video-tab1" data-bs-toggle="tab" data-bs-target="#video1" type="button" role="tab">Video</button>
+                                </li>
+                            </ul>
+                            
+                            <div class="tab-content" id="propertyTabContent1">
+                                <div class="tab-pane fade show active" id="description1" role="tabpanel">
+                                    <h4>Property Description</h4>
+                                    <p>This stunning modern villa is located in the prestigious Beverly Hills neighborhood. The property features a spacious open floor plan with high ceilings, floor-to-ceiling windows providing abundant natural light, and premium finishes throughout.</p>
+                                    <p>The main level includes a gourmet kitchen with top-of-the-line appliances, a large center island, and custom cabinetry. The living and dining areas flow seamlessly to the outdoor space through sliding glass doors, perfect for entertaining.</p>
+                                    <p>The upper level features a luxurious primary suite with a spa-like bathroom, walk-in closet, and private balcony with panoramic views. Three additional bedrooms, each with their own bathroom, provide ample space for family or guests.</p>
+                                    <p>The beautifully landscaped backyard includes a swimming pool, spa, outdoor kitchen, and multiple seating areas for relaxation and entertainment.</p>
+                                </div>
+                                <div class="tab-pane fade" id="details1" role="tabpanel">
+                                    <h4>Property Details</h4>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <ul class="list-group list-group-flush">
+                                                <li class="list-group-item d-flex justify-content-between">
+                                                    <span>Property ID:</span>
+                                                    <span>LP-001</span>
+                                                </li>
+                                                <li class="list-group-item d-flex justify-content-between">
+                                                    <span>Property Type:</span>
+                                                    <span>Villa</span>
+                                                </li>
+                                                <li class="list-group-item d-flex justify-content-between">
+                                                    <span>Property Status:</span>
+                                                    <span>For Sale</span>
+                                                </li>
+                                                <li class="list-group-item d-flex justify-content-between">
+                                                    <span>Property Price:</span>
+                                                    <span>$750,000</span>
+                                                </li>
+                                                <li class="list-group-item d-flex justify-content-between">
+                                                    <span>Area:</span>
+                                                    <span>2,500 sqft</span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <ul class="list-group list-group-flush">
+                                                <li class="list-group-item d-flex justify-content-between">
+                                                    <span>Bedrooms:</span>
+                                                    <span>4</span>
+                                                </li>
+                                                <li class="list-group-item d-flex justify-content-between">
+                                                    <span>Bathrooms:</span>
+                                                    <span>3</span>
+                                                </li>
+                                                <li class="list-group-item d-flex justify-content-between">
+                                                    <span>Garage:</span>
+                                                    <span>2 Cars</span>
+                                                </li>
+                                                <li class="list-group-item d-flex justify-content-between">
+                                                    <span>Year Built:</span>
+                                                    <span>2022</span>
+                                                </li>
+                                                <li class="list-group-item d-flex justify-content-between">
+                                                    <span>Lot Size:</span>
+                                                    <span>0.3 Acres</span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade" id="features1" role="tabpanel">
+                                    <h4>Property Features</h4>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <ul class="list-group list-group-flush">
+                                                <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i> Swimming Pool</li>
+                                                <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i> Garden</li>
+                                                <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i> Garage</li>
+                                                <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i> Air Conditioning</li>
+                                                <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i> Central Heating</li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <ul class="list-group list-group-flush">
+                                                <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i> Security System</li>
+                                                <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i> High-Speed Internet</li>
+                                                <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i> Smart Home Features</li>
+                                                <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i> Outdoor Kitchen</li>
+                                                <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i> Home Theater</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade" id="floorplan1" role="tabpanel">
+                                    <h4>Floor Plan</h4>
+                                    <div class="floor-plan-tab">
+                                        <img src="https://cdn.pixabay.com/photo/2017/09/29/13/29/floor-plan-2799182_1280.jpg" class="floor-plan-img" alt="Floor Plan">
+                                        <div class="mt-4">
+                                            <a href="#" class="btn btn-outline-primary"><i class="fas fa-download me-2"></i> Download Floor Plan</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade" id="video1" role="tabpanel">
+                                    <h4>Property Video Tour</h4>
+                                    <div class="virtual-tour">
+                                        <iframe src="https://www.youtube.com/embed/JD9H6qc722g" title="Property Video Tour" allowfullscreen></iframe>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="card mb-4">
+                                <div class="card-body">
+                                    <h4 class="card-title">$750,000</h4>
+                                    <p class="text-muted"><i class="fas fa-map-marker-alt me-2"></i>Beverly Hills, CA</p>
+                                    <hr>
+                                    <div class="d-flex justify-content-between mb-3">
+                                        <span><i class="fas fa-bed me-2"></i>4 Bedrooms</span>
+                                        <span><i class="fas fa-bath me-2"></i>3 Bathrooms</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between mb-4">
+                                        <span><i class="fas fa-ruler-combined me-2"></i>2,500 sqft</span>
+                                        <span><i class="fas fa-car me-2"></i>2 Garage</span>
+                                    </div>
+                                    <a href="#contact" class="btn btn-primary w-100 mb-3">Schedule a Tour</a>
+                                    <a href="#" class="btn btn-outline-primary w-100">Download Brochure</a>
+                                </div>
+                            </div>
+                            
+                            <div class="card mb-4">
+                                <div class="card-body">
+                                    <h5 class="card-title">Property Agent</h5>
+                                    <div class="d-flex align-items-center mb-3">
+                                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" class="rounded-circle me-3" alt="Agent">
+                                        <div>
+                                            <h6 class="mb-1">Sarah Johnson</h6>
+                                            <p class="text-muted mb-0">Luxury Property Specialist</p>
+                                        </div>
+                                    </div>
+                                    <p><i class="fas fa-phone me-2"></i>(123) 456-7890</p>
+                                    <p><i class="fas fa-envelope me-2"></i>sarah@example.com</p>
+                                    <a href="#" class="btn btn-outline-primary w-100">Contact Agent</a>
+                                </div>
+                            </div>
+                            
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">Request Information</h5>
+                                    <form>
+                                        <div class="mb-3">
+                                            <input type="text" class="form-control" placeholder="Your Name" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <input type="email" class="form-control" placeholder="Your Email" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <input type="tel" class="form-control" placeholder="Your Phone" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <textarea class="form-control" rows="3" placeholder="Your Message" required></textarea>
+                                        </div>
+                                        <button type="submit" class="btn btn-primary w-100">Send Request</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Property Modal 2 -->
+    <div class="modal fade" id="propertyModal2" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Luxury Penthouse in Manhattan</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <div id="propertyCarousel2" class="carousel slide mb-4" data-bs-ride="carousel">
+                                <div class="carousel-indicators">
+                                    <button type="button" data-bs-target="#propertyCarousel2" data-bs-slide-to="0" class="active"></button>
+                                    <button type="button" data-bs-target="#propertyCarousel2" data-bs-slide-to="1"></button>
+                                    <button type="button" data-bs-target="#propertyCarousel2" data-bs-slide-to="2"></button>
+                                </div>
+                                <div class="carousel-inner rounded">
+                                    <div class="carousel-item active">
+                                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" class="d-block w-100" alt="Property">
+                                    </div>
+                                    <div class="carousel-item">
+                                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" class="d-block w-100" alt="Property">
+                                    </div>
+                                    <div class="carousel-item">
+                                        <img src="https://images.unsplash.com/photo-1600566753051-f0b89df2dd90?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" class="d-block w-100" alt="Property">
+                                    </div>
+                                </div>
+                                <button class="carousel-control-prev" type="button" data-bs-target="#propertyCarousel2" data-bs-slide="prev">
+                                    <span class="carousel-control-prev-icon"></span>
+                                </button>
+                                <button class="carousel-control-next" type="button" data-bs-target="#propertyCarousel2" data-bs-slide="next">
+                                    <span class="carousel-control-next-icon"></span>
+                                </button>
+                            </div>
+                            
+                            <ul class="nav nav-tabs mb-4" id="propertyTab2" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active" id="description-tab2" data-bs-toggle="tab" data-bs-target="#description2" type="button" role="tab">Description</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="details-tab2" data-bs-toggle="tab" data-bs-target="#details2" type="button" role="tab">Details</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="features-tab2" data-bs-toggle="tab" data-bs-target="#features2" type="button" role="tab">Features</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="floorplan-tab2" data-bs-toggle="tab" data-bs-target="#floorplan2" type="button" role="tab">Floor Plan</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="video-tab2" data-bs-toggle="tab" data-bs-target="#video2" type="button" role="tab">Video</button>
+                                </li>
+                            </ul>
+                            
+                            <div class="tab-content" id="propertyTabContent2">
+                                <div class="tab-pane fade show active" id="description2" role="tabpanel">
+                                    <h4>Property Description</h4>
+                                    <p>This luxurious penthouse offers breathtaking views of the Manhattan skyline. The property features floor-to-ceiling windows, high-end finishes, and an open-concept living space perfect for entertaining.</p>
+                                    <p>The gourmet kitchen is equipped with state-of-the-art appliances, custom cabinetry, and a large center island. The living area opens to a spacious terrace with panoramic city views.</p>
+                                    <p>The primary suite includes a walk-in closet and a spa-like bathroom with a soaking tub and separate shower. Two additional bedrooms provide ample space for family or guests.</p>
+                                </div>
+                                <div class="tab-pane fade" id="details2" role="tabpanel">
+                                    <h4>Property Details</h4>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <ul class="list-group list-group-flush">
+                                                <li class="list-group-item d-flex justify-content-between">
+                                                    <span>Property ID:</span>
+                                                    <span>LP-002</span>
+                                                </li>
+                                                <li class="list-group-item d-flex justify-content-between">
+                                                    <span>Property Type:</span>
+                                                    <span>Penthouse</span>
+                                                </li>
+                                                <li class="list-group-item d-flex justify-content-between">
+                                                    <span>Property Status:</span>
+                                                    <span>For Sale</span>
+                                                </li>
+                                                <li class="list-group-item d-flex justify-content-between">
+                                                    <span>Property Price:</span>
+                                                    <span>$1,250,000</span>
+                                                </li>
+                                                <li class="list-group-item d-flex justify-content-between">
+                                                    <span>Area:</span>
+                                                    <span>1,800 sqft</span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <ul class="list-group list-group-flush">
+                                                <li class="list-group-item d-flex justify-content-between">
+                                                    <span>Bedrooms:</span>
+                                                    <span>3</span>
+                                                </li>
+                                                <li class="list-group-item d-flex justify-content-between">
+                                                    <span>Bathrooms:</span>
+                                                    <span>2</span>
+                                                </li>
+                                                <li class="list-group-item d-flex justify-content-between">
+                                                    <span>Garage:</span>
+                                                    <span>2 Cars</span>
+                                                </li>
+                                                <li class="list-group-item d-flex justify-content-between">
+                                                    <span>Year Built:</span>
+                                                    <span>2021</span>
+                                                </li>
+                                                <li class="list-group-item d-flex justify-content-between">
+                                                    <span>Floor:</span>
+                                                    <span>45th</span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade" id="features2" role="tabpanel">
+                                    <h4>Property Features</h4>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <ul class="list-group list-group-flush">
+                                                <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i> City View</li>
+                                                <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i> Terrace</li>
+                                                <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i> Garage</li>
+                                                <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i> Air Conditioning</li>
+                                                <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i> Central Heating</li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <ul class="list-group list-group-flush">
+                                                <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i> Security System</li>
+                                                <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i> High-Speed Internet</li>
+                                                <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i> Smart Home Features</li>
+                                                <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i> Concierge Service</li>
+                                                <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i> Fitness Center</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade" id="floorplan2" role="tabpanel">
+                                    <h4>Floor Plan</h4>
+                                    <div class="floor-plan-tab">
+                                        <img src="https://cdn.pixabay.com/photo/2017/09/29/13/29/floor-plan-2799182_1280.jpg" class="floor-plan-img" alt="Floor Plan">
+                                        <div class="mt-4">
+                                            <a href="#" class="btn btn-outline-primary"><i class="fas fa-download me-2"></i> Download Floor Plan</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade" id="video2" role="tabpanel">
+                                    <h4>Property Video Tour</h4>
+                                    <div class="virtual-tour">
+                                        <iframe src="https://www.youtube.com/embed/JD9H6qc722g" title="Property Video Tour" allowfullscreen></iframe>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="card mb-4">
+                                <div class="card-body">
+                                    <h4 class="card-title">$1,250,000</h4>
+                                    <p class="text-muted"><i class="fas fa-map-marker-alt me-2"></i>Manhattan, NY</p>
+                                    <hr>
+                                    <div class="d-flex justify-content-between mb-3">
+                                        <span><i class="fas fa-bed me-2"></i>3 Bedrooms</span>
+                                        <span><i class="fas fa-bath me-2"></i>2 Bathrooms</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between mb-4">
+                                        <span><i class="fas fa-ruler-combined me-2"></i>1,800 sqft</span>
+                                        <span><i class="fas fa-car me-2"></i>2 Garage</span>
+                                    </div>
+                                    <a href="#contact" class="btn btn-primary w-100 mb-3">Schedule a Tour</a>
+                                    <a href="#" class="btn btn-outline-primary w-100">Download Brochure</a>
+                                </div>
+                            </div>
+                            
+                            <div class="card mb-4">
+                                <div class="card-body">
+                                    <h5 class="card-title">Property Agent</h5>
+                                    <div class="d-flex align-items-center mb-3">
+                                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" class="rounded-circle me-3" alt="Agent">
+                                        <div>
+                                            <h6 class="mb-1">Sarah Johnson</h6>
+                                            <p class="text-muted mb-0">Luxury Property Specialist</p>
+                                        </div>
+                                    </div>
+                                    <p><i class="fas fa-phone me-2"></i>(123) 456-7890</p>
+                                    <p><i class="fas fa-envelope me-2"></i>sarah@example.com</p>
+                                    <a href="#" class="btn btn-outline-primary w-100">Contact Agent</a>
+                                </div>
+                            </div>
+                            
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">Request Information</h5>
+                                    <form>
+                                        <div class="mb-3">
+                                            <input type="text" class="form-control" placeholder="Your Name" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <input type="email" class="form-control" placeholder="Your Email" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <input type="tel" class="form-control" placeholder="Your Phone" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <textarea class="form-control" rows="3" placeholder="Your Message" required></textarea>
+                                        </div>
+                                        <button type="submit" class="btn btn-primary w-100">Send Request</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
